@@ -1,0 +1,270 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  * {
+    @apply border-canvas-300;
+  }
+
+  body {
+    @apply bg-canvas-200 text-ink-800 font-body font-light antialiased;
+  }
+
+  /* Subtle grain texture — aged paper feel */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.25;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px;
+  }
+
+  ::selection {
+    @apply bg-catalyst-500 text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-normal;
+  }
+}
+
+@layer components {
+  /* Buttons — the "Catalyst" action system */
+  .btn-primary {
+    @apply bg-catalyst-500 text-white font-body text-sm font-medium
+      py-3 px-7 rounded-sm transition-all duration-300 ease-lyceum
+      hover:bg-catalyst-600 hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border border-ink-300 text-ink-700 font-body text-sm font-medium
+      py-3 px-7 rounded-sm transition-all duration-300 ease-lyceum
+      hover:bg-canvas-100 hover:border-ink-500;
+  }
+
+  .btn-outline {
+    @apply bg-transparent border border-canvas-400 text-ink-600 font-body text-sm font-medium
+      py-3 px-7 rounded-sm transition-all duration-300 ease-lyceum
+      hover:border-foundation-600 hover:text-foundation-700;
+  }
+
+  .btn-foundation {
+    @apply bg-foundation-600 text-white font-body text-sm font-medium
+      py-3 px-7 rounded-sm transition-all duration-300 ease-lyceum
+      hover:bg-foundation-700;
+  }
+
+  .btn-dark {
+    @apply bg-ink-900 text-canvas-100 font-body text-sm font-medium
+      py-3 px-7 rounded-sm transition-all duration-300 ease-lyceum
+      hover:bg-ink-800;
+  }
+
+  /* Course card — the "Athenaeum" film-strip card */
+  .course-card {
+    @apply bg-white border border-canvas-300 rounded-sm overflow-hidden
+      transition-all duration-300 ease-lyceum;
+  }
+
+  .course-card:hover {
+    @apply -translate-y-1 shadow-xl;
+  }
+
+  .course-card:hover .course-card-play {
+    @apply text-catalyst-500 scale-110;
+  }
+
+  /* Parchment card — Deep Work zone styling */
+  .parchment-card {
+    @apply bg-parchment-50 border border-parchment-300 rounded-sm p-6
+      transition-all duration-300 ease-lyceum;
+  }
+
+  /* Standard card */
+  .card {
+    @apply bg-white border border-canvas-300 rounded-sm p-6
+      transition-all duration-300 ease-lyceum;
+  }
+
+  .card:hover {
+    @apply border-canvas-400 shadow-md;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply bg-white border border-canvas-300 rounded-sm p-5;
+  }
+
+  /* Inputs — clean, academic */
+  .input {
+    @apply w-full px-4 py-3 bg-white border border-canvas-300 rounded-sm
+      font-body text-ink-800 placeholder-ink-400
+      focus:border-foundation-500 focus:ring-2 focus:ring-foundation-500/20
+      outline-none transition-all duration-200;
+  }
+
+  /* Navigation links */
+  .nav-link {
+    @apply font-body text-sm font-medium text-ink-600
+      hover:text-catalyst-600 transition-colors duration-200;
+  }
+
+  .nav-link.active {
+    @apply text-catalyst-600;
+  }
+
+  /* Sidebar links */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 font-body text-sm font-medium
+      text-ink-500 rounded-sm
+      transition-all duration-200 ease-lyceum
+      hover:text-ink-800 hover:bg-canvas-100;
+  }
+
+  .sidebar-link.active {
+    @apply text-foundation-700 bg-foundation-50 border-l-2 border-foundation-600;
+  }
+
+  /* Data label — uppercase metadata */
+  .data-label {
+    @apply font-body text-xs font-semibold uppercase tracking-widest text-ink-400;
+  }
+
+  /* Badges — status indicators */
+  .badge {
+    @apply inline-flex items-center font-body text-xs font-semibold px-2.5 py-0.5 rounded-sm;
+  }
+
+  .badge-verified {
+    @apply badge bg-foundation-100 text-foundation-700;
+  }
+
+  .badge-pending {
+    @apply badge bg-catalyst-100 text-catalyst-700;
+  }
+
+  .badge-draft {
+    @apply badge bg-canvas-300 text-ink-600;
+  }
+
+  .badge-free {
+    @apply badge bg-foundation-600 text-white;
+  }
+
+  /* Star rating */
+  .star-filled {
+    @apply text-catalyst-500;
+  }
+
+  .star-empty {
+    @apply text-canvas-400;
+  }
+
+  /* Liquid progress bar */
+  .progress-bar {
+    @apply h-1.5 bg-canvas-300 rounded-full overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply h-full bg-foundation-600 rounded-full transition-all duration-1000 ease-lyceum;
+  }
+
+  /* Divider */
+  .divider {
+    @apply w-full h-px bg-canvas-300;
+  }
+
+  /* Category chip */
+  .category-chip {
+    @apply inline-flex items-center gap-1.5 font-body text-xs font-medium
+      bg-parchment-100 text-parchment-700 px-3 py-1.5 rounded-sm
+      hover:bg-parchment-200 transition-colors duration-200 cursor-pointer;
+  }
+
+  /* The Capstone — completion celebration */
+  .capstone {
+    @apply bg-foundation-600 text-white p-12 rounded-sm text-center;
+  }
+
+  .capstone h2 {
+    @apply font-display text-hero-md text-white;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eeeeee;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d1d1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b0b0b0;
+}
+
+/* Scroll-triggered reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Focused Fade — peripheral UI desaturates when content is in focus */
+.focused-fade {
+  transition: filter 0.5s ease, opacity 0.5s ease;
+}
+
+.focus-active .focused-fade {
+  filter: saturate(0.3);
+  opacity: 0.6;
+}
+
+/* Micro-nudge — subtle lift on card hover */
+.micro-nudge {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.micro-nudge:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* Film-strip horizontal scroll */
+.film-strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.film-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.film-strip > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
