@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef } from 'react'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -43,8 +43,14 @@ function HeroSection() {
 }
 
 function FeaturedCoursesSection() {
-  const [scrollPos, setScrollPos] = useState(0)
+  const scrollRef = useRef<HTMLDivElement>(null)
   const featured = demoCourses.filter(c => c.status === 'verified')
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (!scrollRef.current) return
+    const cardWidth = 344 // 320px card + 24px gap
+    scrollRef.current.scrollBy({ left: direction === 'right' ? cardWidth : -cardWidth, behavior: 'smooth' })
+  }
 
   return (
     <section className="py-20 px-6 bg-white">
@@ -56,17 +62,17 @@ function FeaturedCoursesSection() {
               <h2 className="font-display text-hero-sm text-ink-900">The Athenaeum</h2>
             </div>
             <div className="flex gap-2">
-              <button onClick={() => setScrollPos(Math.max(0, scrollPos - 1))} className="p-2 border border-canvas-300 rounded-sm hover:bg-canvas-100 transition-colors">
+              <button onClick={() => scroll('left')} className="p-2 border border-canvas-300 rounded-sm hover:bg-canvas-100 transition-colors">
                 <ChevronLeft className="w-4 h-4 text-ink-600" />
               </button>
-              <button onClick={() => setScrollPos(Math.min(featured.length - 1, scrollPos + 1))} className="p-2 border border-canvas-300 rounded-sm hover:bg-canvas-100 transition-colors">
+              <button onClick={() => scroll('right')} className="p-2 border border-canvas-300 rounded-sm hover:bg-canvas-100 transition-colors">
                 <ChevronRight className="w-4 h-4 text-ink-600" />
               </button>
             </div>
           </div>
         </ScrollReveal>
 
-        <div className="film-strip gap-6 pb-4" style={{ transform: `translateX(-${scrollPos * 340}px)`, transition: 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)' }}>
+        <div ref={scrollRef} className="film-strip gap-6 pb-4">
           {featured.map((course) => (
             <Link href={`/courses/${course.id}`} key={course.id} className="w-[320px]">
               <div className="course-card group">
